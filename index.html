@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pisgah Plumbing Services — Western North Carolina</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --c-first: #1a2a38;
+      --c-second: #F4F6F8;
+      --c-third: #1A9ED4;
+      --c-black: #111820;
+      --font-heading: 'Poppins', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background-color: var(--c-first);
+      color: var(--c-second);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .heading-condensed {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      line-height: 0.92;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(26, 42, 56, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 246, 248, 0.06);
+    }
+
+    .nav-inner {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--c-second);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    .btn-member {
+      display: inline-block;
+      background: var(--c-third);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.65rem 1.4rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 16px rgba(26, 158, 212, 0.3);
+    }
+    .btn-member:hover { background: #1488b8; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(26, 158, 212, 0.4); }
+    .btn-member:active { transform: translateY(0); }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 6rem;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: #111820;
+    }
+
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 80% at 70% 40%, rgba(26, 158, 212, 0.14) 0%, transparent 70%),
+        linear-gradient(to bottom, rgba(26,42,56,0.3) 0%, rgba(26,42,56,0.72) 60%, rgba(26,42,56,0.97) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(244,246,248,0.3);
+      padding: 0.3rem 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.7);
+      margin-bottom: 1.5rem;
+      border-radius: 2px;
+    }
+
+    .hero-badge span.dot {
+      width: 6px; height: 6px;
+      background: var(--c-third);
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 9vw, 8rem);
+      color: var(--c-second);
+      margin-bottom: 0.15em;
+      max-width: 900px;
+    }
+
+    .hero-title .blue { color: var(--c-third); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      color: rgba(244,246,248,0.65);
+      max-width: 520px;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+      font-weight: 400;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--c-third);
+      color: #fff;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 8px 32px rgba(26, 158, 212, 0.4);
+    }
+    .btn-primary:hover {
+      background: #1488b8;
+      box-shadow: 0 12px 40px rgba(26, 158, 212, 0.55);
+      transform: translateY(-2px);
+    }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--c-second);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.2s ease;
+    }
+    .btn-secondary:hover { opacity: 1; }
+
+    /* ── MARQUEE BAND ── */
+    .marquee-band {
+      background: var(--c-second);
+      padding: 1.1rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(26,42,56,0.08);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 32s linear infinite;
+    }
+
+    .marquee-track span {
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--c-first);
+      white-space: nowrap;
+      padding-right: 3rem;
+    }
+
+    .marquee-track span .sep {
+      color: var(--c-third);
+      margin: 0 1rem;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── FEATURES SECTION ── */
+    .features-section {
+      background: var(--c-first);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .features-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 4rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-third);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .features-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      color: var(--c-second);
+      max-width: 500px;
+    }
+
+    .features-desc {
+      max-width: 360px;
+      font-size: 0.9rem;
+      color: rgba(244,246,248,0.6);
+      line-height: 1.8;
+      align-self: flex-end;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: rgba(244,246,248,0.06);
+    }
+
+    .feature-card {
+      background: var(--c-first);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(244,246,248,0.06);
+      transition: background 0.2s ease;
+    }
+    .feature-card:hover { background: rgba(26, 158, 212, 0.04); }
+
+    .feature-number {
+      font-family: var(--font-heading);
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--c-third);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      color: var(--c-second);
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      margin-bottom: 0.75rem;
+      line-height: 1.15;
+    }
+
+    .feature-card-text {
+      font-size: 0.85rem;
+      color: rgba(244,246,248,0.55);
+      line-height: 1.75;
+    }
+
+    /* ── ESTIMATES SECTION ── */
+    .app-section {
+      background: var(--c-black);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .app-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .app-title {
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      color: var(--c-second);
+      margin-bottom: 1.5rem;
+    }
+
+    .app-text {
+      font-size: 0.95rem;
+      color: rgba(244,246,248,0.6);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .app-stat {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .app-stat-num {
+      font-family: var(--font-heading);
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      color: var(--c-second);
+      line-height: 1;
+    }
+
+    .app-stat-label {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.5);
+    }
+
+    .app-image {
+      position: relative;
+      aspect-ratio: 4/5;
+      overflow: hidden;
+      background: #1a2a38;
+    }
+
+    .app-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .app-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17,24,32,0.7) 0%, transparent 60%);
+    }
+
+    /* ── BLUE CTA BAND ── */
+    .red-band {
+      background: var(--c-third);
+      padding: clamp(3rem, 6vw, 5rem) 0;
+      overflow: hidden;
+    }
+
+    .red-band-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .red-band-text {
+      font-size: clamp(2.2rem, 4.5vw, 4.5rem);
+      color: #fff;
+      max-width: 700px;
+      line-height: 0.98;
+    }
+
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--c-third);
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 1rem 2.2rem;
+      text-decoration: none;
+      white-space: nowrap;
+      border-radius: 4px;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+    }
+    .btn-white:hover {
+      background: var(--c-first);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
+    }
+    .btn-white:active { transform: translateY(0); }
+
+    /* ── ABOUT SECTION ── */
+    .about-section {
+      background: var(--c-first);
+      padding: clamp(5rem, 10vw, 10rem) 0;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-image {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(15%) contrast(1.1);
+    }
+
+    .about-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to top, rgba(26,42,56,0.75) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(26,158,212,0.08) 0%, transparent 70%);
+    }
+
+    .about-title {
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      color: var(--c-second);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: rgba(244,246,248,0.6);
+      line-height: 1.85;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: rgba(244,246,248,0.7);
+      letter-spacing: 0.04em;
+    }
+
+    .about-list li::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--c-third);
+      flex-shrink: 0;
+    }
+
+    /* ── SERVICE AREA SECTION ── */
+    .community-section {
+      position: relative;
+      overflow: hidden;
+      background: var(--c-black);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .community-bg-text {
+      font-family: var(--font-heading);
+      font-size: clamp(8rem, 22vw, 22rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(26, 158, 212, 0.15);
+      text-transform: uppercase;
+      letter-spacing: -0.03em;
+      line-height: 0.85;
+      white-space: nowrap;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      width: max-content;
+    }
+
+    .community-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .community-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .community-stat {
+      border-top: 1px solid rgba(244,246,248,0.1);
+      padding-top: 1.25rem;
+    }
+
+    .community-stat-num {
+      font-family: var(--font-heading);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--c-third);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .community-stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.5);
+    }
+
+    .community-image-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .community-image-grid .img-wrap {
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: #1a2a38;
+    }
+    .community-image-grid .img-wrap:first-child {
+      grid-column: 1 / -1;
+      aspect-ratio: 16/9;
+    }
+
+    .community-image-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+      filter: grayscale(20%);
+    }
+    .community-image-grid .img-wrap:hover img { transform: scale(1.04); }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-section {
+      background: var(--c-second);
+      padding: clamp(4rem, 8vw, 8rem) 0;
+    }
+
+    .testimonials-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .testimonial-card {
+      background: #fff;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(26,42,56,0.07), 0 1px 4px rgba(26,42,56,0.04);
+      border-radius: 8px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .testimonial-card:hover {
+      box-shadow: 0 12px 40px rgba(26,42,56,0.12), 0 2px 8px rgba(26,42,56,0.06);
+      transform: translateY(-3px);
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 0.2rem;
+      margin-bottom: 1rem;
+    }
+
+    .testimonial-stars span {
+      color: var(--c-third);
+      font-size: 0.9rem;
+    }
+
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: #333;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .testimonial-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #eee;
+      flex-shrink: 0;
+    }
+
+    .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .testimonial-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--c-first);
+    }
+
+    .testimonial-meta {
+      font-size: 0.75rem;
+      color: #999;
+    }
+
+    /* ── MASTER PLUMBER SECTION ── */
+    .trainer-section {
+      background: var(--c-black);
+      overflow: hidden;
+    }
+
+    .trainer-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+
+    .trainer-image {
+      position: relative;
+      overflow: hidden;
+      background: #111820;
+    }
+
+    .trainer-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(30%) contrast(1.1);
+      display: block;
+    }
+
+    .trainer-image::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, transparent 50%, var(--c-black) 100%),
+        linear-gradient(to top, rgba(26,42,56,0.5) 0%, transparent 40%);
+    }
+
+    .trainer-content {
+      padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .trainer-big-name {
+      font-family: var(--font-heading);
+      font-size: clamp(4.5rem, 11vw, 11rem);
+      color: var(--c-second);
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .trainer-big-name .outline {
+      -webkit-text-stroke: 2px var(--c-second);
+      color: transparent;
+    }
+
+    .trainer-title {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-third);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .trainer-text {
+      font-size: 0.95rem;
+      color: rgba(244,246,248,0.6);
+      line-height: 1.85;
+      margin-bottom: 2rem;
+      max-width: 420px;
+    }
+
+    .trainer-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .tag {
+      border: 1px solid rgba(244,246,248,0.2);
+      padding: 0.35rem 0.85rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.6);
+      border-radius: 2px;
+    }
+
+    /* ── FINAL CTA SECTION ── */
+    .final-cta {
+      background: var(--c-first);
+      padding: clamp(5rem, 10vw, 10rem) 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .final-cta::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(26,158,212,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .final-cta-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .final-cta-title {
+      font-size: clamp(2.8rem, 7vw, 7rem);
+      color: var(--c-second);
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .final-cta-sub {
+      font-size: 1rem;
+      color: rgba(244,246,248,0.55);
+      margin-bottom: 2.5rem;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.75;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--c-black);
+      border-top: 1px solid rgba(244,246,248,0.06);
+      padding: clamp(3rem, 6vw, 5rem) 0 2rem;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-brand .footer-logo {
+      display: block;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-brand .footer-logo img {
+      height: 46px;
+      width: auto;
+      filter: brightness(0) invert(1);
+      opacity: 0.85;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: rgba(244,246,248,0.45);
+      line-height: 1.75;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-third);
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(244,246,248,0.5);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-col ul li a:hover { color: var(--c-second); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(244,246,248,0.06);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.75rem;
+      color: rgba(244,246,248,0.3);
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-socials a {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(244,246,248,0.4);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .footer-socials a:hover { color: var(--c-second); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .app-inner { grid-template-columns: 1fr; }
+      .about-inner { grid-template-columns: 1fr; }
+      .community-inner { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .trainer-inner { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      .footer-inner { grid-template-columns: 1fr; }
+      .features-top { flex-direction: column; }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="Brand_assets/image.png" alt="Pisgah Plumbing Services" />
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#area">Service Area</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn-member">Get a Quote</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div id="dotted-bg" style="position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Asheville, NC · Licensed &amp; Insured
+      </div>
+      <h1 class="heading-condensed hero-title">
+        Expert<br>
+        Plumbing<br>
+        You Can <span class="blue">Trust</span>
+      </h1>
+      <p class="hero-sub">
+        From leak repairs to full remodels, Pisgah Plumbing delivers fast, reliable service to homes and businesses throughout Western North Carolina.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn-primary">Schedule Service</a>
+        <a href="#services" class="btn-secondary">
+          View Services
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <span>Licensed &amp; Insured <span class="sep">•</span></span>
+      <span>24/7 Emergency Service <span class="sep">•</span></span>
+      <span>5-Star Rated <span class="sep">•</span></span>
+      <span>Family Owned &amp; Operated <span class="sep">•</span></span>
+      <span>Serving Western NC <span class="sep">•</span></span>
+      <span>Licensed &amp; Insured <span class="sep">•</span></span>
+      <span>24/7 Emergency Service <span class="sep">•</span></span>
+      <span>5-Star Rated <span class="sep">•</span></span>
+      <span>Family Owned &amp; Operated <span class="sep">•</span></span>
+      <span>Serving Western NC <span class="sep">•</span></span>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="features-section" id="services">
+    <div class="container">
+      <div class="features-top fade-up">
+        <div>
+          <p class="section-label">What We Offer</p>
+          <h2 class="heading-condensed features-title">Everything<br>you need</h2>
+        </div>
+        <p class="features-desc">
+          From emergency repairs to complete installations, Pisgah Plumbing handles every job with skill, speed, and straight-forward pricing.
+        </p>
+      </div>
+      <div class="features-grid fade-up">
+        <div class="feature-card">
+          <div class="feature-number">24/7</div>
+          <div class="feature-card-title">Emergency<br>Response</div>
+          <p class="feature-card-text">Burst pipes, gas leaks, and plumbing emergencies don't wait for business hours — and neither do we. Call any time, day or night.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">100%</div>
+          <div class="feature-card-title">Satisfaction<br>Guaranteed</div>
+          <p class="feature-card-text">We stand behind every job. If you're not satisfied, we'll make it right — no questions asked. Your trust is our business.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-number">15+</div>
+          <div class="feature-card-title">Years of<br>Experience</div>
+          <p class="feature-card-text">Over 15 years serving Western North Carolina with quality craftsmanship, honest pricing, and deep local knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE ESTIMATES SECTION -->
+  <section class="app-section" id="estimates">
+    <div class="container">
+      <div class="app-inner">
+        <div class="fade-up">
+          <p class="section-label">No Surprises</p>
+          <h2 class="heading-condensed app-title">Free,<br>Honest Quotes</h2>
+          <p class="app-text">
+            Get a detailed estimate before any work begins. No hidden fees, no inflated numbers — just transparent pricing so you can make the right call.
+          </p>
+          <div class="app-stat">
+            <span class="app-stat-num heading-condensed">4.9</span>
+            <span class="app-stat-label">Google<br>Rating</span>
+          </div>
+          <div class="app-stat">
+            <span class="app-stat-num heading-condensed">500+</span>
+            <span class="app-stat-label">Jobs<br>Completed</span>
+          </div>
+          <br>
+          <a href="#contact" class="btn-primary" style="margin-top: 1.5rem; display: inline-block;">Request a Quote</a>
+        </div>
+        <div class="app-image fade-up">
+          <img src="https://placehold.co/600x750/111820/1a2a38?text=Our+Work" alt="Pisgah Plumbing Work" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLUE CTA BAND -->
+  <div class="red-band" id="contact">
+    <div class="container">
+      <div class="red-band-inner">
+        <h2 class="heading-condensed red-band-text">
+          Ready to fix your<br>plumbing problem?
+        </h2>
+        <a href="tel:+18285550123" class="btn-white">Call Now</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="about-inner">
+        <div class="about-image fade-up">
+          <img src="https://placehold.co/700x900/111820/1a2a38?text=Pisgah+Plumbing" alt="Pisgah Plumbing team" />
+        </div>
+        <div class="fade-up">
+          <p class="section-label">About Pisgah Plumbing</p>
+          <h2 class="heading-condensed about-title">More than<br>a plumber</h2>
+          <p class="about-text">
+            Pisgah Plumbing was built on the belief that every customer deserves honest work at a fair price. We're a family-owned business rooted in the Asheville community — and we treat every home like our own.
+          </p>
+          <ul class="about-list">
+            <li>Licensed &amp; insured master plumbers</li>
+            <li>Emergency service available 24/7</li>
+            <li>Upfront, transparent pricing — no surprises</li>
+            <li>Serving residential &amp; commercial clients</li>
+            <li>Western NC's trusted local plumber since 2009</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="display: inline-block; margin-top: 2.5rem;">Get in Touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE AREA SECTION -->
+  <section class="community-section" id="area">
+    <div class="community-bg-text">WNC</div>
+    <div class="container">
+      <div class="community-inner">
+        <div class="fade-up">
+          <p class="section-label">Service Area</p>
+          <h2 class="heading-condensed" style="font-size: clamp(3rem, 6vw, 5.5rem); color: var(--c-second); margin-bottom: 1.25rem;">
+            Serving<br>Western NC
+          </h2>
+          <p style="font-size: 0.95rem; color: rgba(244,246,248,0.6); line-height: 1.85; margin-bottom: 2rem; max-width: 420px;">
+            From Asheville to Hendersonville, Black Mountain to Waynesville — we cover the full Western North Carolina region with fast response times and local expertise.
+          </p>
+          <div class="community-stats">
+            <div class="community-stat">
+              <div class="community-stat-num heading-condensed">500+</div>
+              <div class="community-stat-label">Homes Served</div>
+            </div>
+            <div class="community-stat">
+              <div class="community-stat-num heading-condensed">4.9★</div>
+              <div class="community-stat-label">Google Rating</div>
+            </div>
+            <div class="community-stat">
+              <div class="community-stat-num heading-condensed">15+</div>
+              <div class="community-stat-label">Years Experience</div>
+            </div>
+            <div class="community-stat">
+              <div class="community-stat-num heading-condensed">24/7</div>
+              <div class="community-stat-label">Emergency Line</div>
+            </div>
+          </div>
+        </div>
+        <div class="community-image-grid fade-up">
+          <div class="img-wrap">
+            <img src="https://placehold.co/800x450/111820/1a2a38?text=Asheville+NC" alt="Asheville NC" />
+          </div>
+          <div class="img-wrap">
+            <img src="https://placehold.co/400x600/111820/1a2a38?text=Repair" alt="Plumbing Repair" />
+          </div>
+          <div class="img-wrap">
+            <img src="https://placehold.co/400x600/111820/1a2a38?text=Install" alt="Plumbing Install" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS / REVIEWS -->
+  <section class="testimonials-section" id="reviews">
+    <div class="container">
+      <div class="testimonials-header fade-up">
+        <div>
+          <p class="section-label">Customer Reviews</p>
+          <h2 class="heading-condensed" style="font-size: clamp(2.5rem, 5vw, 4rem); color: var(--c-first);">
+            What our<br>customers say
+          </h2>
+        </div>
+        <a href="#" style="font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-third); text-decoration: none; font-weight: 600;">
+          All Reviews →
+        </a>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "Pisgah Plumbing saved us when a pipe burst at 11pm. They were on-site within the hour, fixed everything cleanly, and the price was completely fair. Absolutely recommend them to anyone in Asheville."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://placehold.co/80x80/1a2a38/1A9ED4?text=S" alt="Sarah" />
+            </div>
+            <div>
+              <div class="testimonial-name">Sarah Mitchell</div>
+              <div class="testimonial-meta">Asheville, NC · Homeowner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "Used Pisgah for a full bathroom remodel — new fixtures, relocated drain lines, the works. Crew was professional, on-time, and left the place spotless. Best plumber I've worked with in 20 years."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://placehold.co/80x80/1a2a38/1A9ED4?text=T" alt="Tom" />
+            </div>
+            <div>
+              <div class="testimonial-name">Tom Garrett</div>
+              <div class="testimonial-meta">Hendersonville, NC · Homeowner</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up">
+          <div class="testimonial-stars">
+            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          </div>
+          <p class="testimonial-text">
+            "Called for a water heater replacement. They gave me a quote over the phone, showed up on time, and had it installed same day. Honest, fast, and fairly priced. My go-to plumber from now on."
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">
+              <img src="https://placehold.co/80x80/1a2a38/1A9ED4?text=L" alt="Linda" />
+            </div>
+            <div>
+              <div class="testimonial-name">Linda Park</div>
+              <div class="testimonial-meta">Black Mountain, NC · Homeowner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MASTER PLUMBER SECTION -->
+  <section class="trainer-section">
+    <div class="trainer-inner">
+      <div class="trainer-image">
+        <img src="https://placehold.co/800x1000/111820/1a2a38?text=Master+Plumber" alt="Master Plumber" />
+      </div>
+      <div class="trainer-content fade-up">
+        <p class="trainer-title">Master Plumber · License #12345</p>
+        <div class="heading-condensed trainer-big-name">
+          JA<span class="outline">KE</span>
+        </div>
+        <p class="trainer-text">
+          Jake has been in the trades since he was 16, working his way from apprentice to master plumber over 18 years. He founded Pisgah Plumbing with one goal: give Western NC homeowners a plumber they can actually trust.
+        </p>
+        <div class="trainer-tags">
+          <span class="tag">Water Heaters</span>
+          <span class="tag">Drain Cleaning</span>
+          <span class="tag">Pipe Repair</span>
+          <span class="tag">Remodels</span>
+          <span class="tag">Gas Lines</span>
+          <span class="tag">Sewer Lines</span>
+        </div>
+        <a href="#contact" class="btn-primary">Book with Jake</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta" id="quote">
+    <div class="container">
+      <div class="final-cta-inner fade-up">
+        <h2 class="heading-condensed final-cta-title">
+          Book your service<br>with <span style="color: var(--c-third);">Pisgah Plumbing</span>
+        </h2>
+        <p class="final-cta-sub">
+          Same-day appointments available. Call now or submit a service request online — we'll get back to you fast.
+        </p>
+        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+          <a href="tel:+18285550123" class="btn-primary">Call Now</a>
+          <a href="#contact" style="display: inline-flex; align-items: center; border: 1px solid rgba(244,246,248,0.2); padding: 1rem 2.2rem; color: var(--c-second); text-decoration: none; font-family: var(--font-heading); font-size: 0.95rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; border-radius: 4px; transition: border-color 0.2s ease, background 0.2s ease;"
+             onmouseover="this.style.background='rgba(244,246,248,0.05)'"
+             onmouseout="this.style.background='transparent'">
+            Request Online
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="#" class="footer-logo">
+            <img src="Brand_assets/image.png" alt="Pisgah Plumbing Services" />
+          </a>
+          <p>Serving Western North Carolina with honest plumbing work since 2009. Family owned, locally rooted.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#">Leak Repair</a></li>
+            <li><a href="#">Water Heaters</a></li>
+            <li><a href="#">Drain Cleaning</a></li>
+            <li><a href="#">Bathroom Remodels</a></li>
+            <li><a href="#">Emergency Plumbing</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Our Team</a></li>
+            <li><a href="#">Service Area</a></li>
+            <li><a href="#">Reviews</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="#">Asheville, NC</a></li>
+            <li><a href="#">info@pisgahplumbing.com</a></li>
+            <li><a href="tel:+18285550123">(828) 555-0123</a></li>
+            <li><a href="#">24/7 Emergency Line</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Pisgah Plumbing Services. All rights reserved.</p>
+        <div class="footer-socials">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+          <a href="#">Google</a>
+          <a href="#">Nextdoor</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  </script>
+
+  <!-- Three.js dotted surface background -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script>
+    (function () {
+      const container = document.getElementById('dotted-bg');
+      if (!container || typeof THREE === 'undefined') return;
+
+      const SEPARATION = 150;
+      const AMOUNTX = 40;
+      const AMOUNTY = 60;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(0x1a2a38, 3000, 8000);
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      const camera = new THREE.PerspectiveCamera(60, w / h, 1, 10000);
+      camera.position.set(0, 355, 1220);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setSize(w, h);
+      renderer.setClearColor(0x000000, 0);
+      container.appendChild(renderer.domElement);
+
+      // Build particle geometry
+      const positions = [];
+      const colors = [];
+
+      for (let ix = 0; ix < AMOUNTX; ix++) {
+        for (let iy = 0; iy < AMOUNTY; iy++) {
+          positions.push(
+            ix * SEPARATION - (AMOUNTX * SEPARATION) / 2,
+            0,
+            iy * SEPARATION - (AMOUNTY * SEPARATION) / 2
+          );
+          // Pisgah blue-tinted dots: #1A9ED4 normalized
+          colors.push(0.102, 0.620, 0.831);
+        }
+      }
+
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+      const material = new THREE.PointsMaterial({
+        size: 7,
+        vertexColors: true,
+        transparent: true,
+        opacity: 0.28,
+        sizeAttenuation: true,
+      });
+
+      const points = new THREE.Points(geometry, material);
+      scene.add(points);
+
+      let count = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        const pos = geometry.attributes.position.array;
+        let i = 0;
+        for (let ix = 0; ix < AMOUNTX; ix++) {
+          for (let iy = 0; iy < AMOUNTY; iy++) {
+            pos[i * 3 + 1] =
+              Math.sin((ix + count) * 0.3) * 50 +
+              Math.sin((iy + count) * 0.5) * 50;
+            i++;
+          }
+        }
+        geometry.attributes.position.needsUpdate = true;
+
+        renderer.render(scene, camera);
+        count += 0.07;
+      }
+
+      window.addEventListener('resize', function () {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
